@@ -1,0 +1,13 @@
+/* field.css, "Quiet ledger": how the code canvas sits in the hero. Only two selectors are allowed here:
+ *   .codefield  the canvas (mask, opacity, background, filter, blend mode)
+ *   .codehero   the hero section (background only)
+ * The ground stays white, with no wash or tint (the robot picture has its own white disc, and a tint would show its
+ * edge as a ring). The slogan's whole column is clear: the field starts only past 48.5% of the width, which is where
+ * that column ends at every width above 1024px, and is at full ink from 61%. It comes in softly under the header
+ * (first 4% of the height) and thins out over the last 15%. The pool of ink around the robot and the warm columns
+ * are drawn by fall.js. */
+.codefield{-webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 48.5%,rgba(0,0,0,.5) 54.5%,#000 61%,#000 100%),linear-gradient(180deg,transparent 0%,#000 4%,#000 85%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,transparent 48.5%,rgba(0,0,0,.5) 54.5%,#000 61%,#000 100%),linear-gradient(180deg,transparent 0%,#000 4%,#000 85%,transparent 100%);mask-composite:intersect}
+/* one column (1024px and below): the slogan and the form sit on top and the robot under them, so the clear zone runs
+   top to bottom. The form ends between 31% and 34% of the hero's height (two or three lines of headline), so nothing
+   shows above 34%; full ink from 45%, thinning out over the last 12%. */
+@media (max-width:1024px){.codefield{-webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 34%,rgba(0,0,0,.5) 39%,#000 45%,#000 88%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,transparent 34%,rgba(0,0,0,.5) 39%,#000 45%,#000 88%,transparent 100%);-webkit-mask-composite:source-over;mask-composite:add}}

@@ -1,0 +1,29 @@
+/* field.css, "depth of field": how the code canvas sits in the hero. Only .codefield (the canvas) and .codehero are used.
+ * The ground stays pure white (no wash, so the robot picture's own white disc never shows as a ring).
+ * The code is one soft oval cloud behind the robot: full strength beside and just above it, easing off toward the
+ * header, the right edge and the bottom, and gone in the corners. A second gradient keeps the whole left side clear:
+ * nothing at all left of the line 30px short of the middle of the hero (the slogan column ends 39px short of it),
+ * then a slow rise, so only a faint wing of code shows between the slogan and the robot.
+ * Each mask is written twice: plain percentages first, then the finer one. A browser that cannot read the finer
+ * one keeps the plain one, so the slogan side is clear either way. */
+.codehero{background:#FFFFFF}
+.codefield{
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 49%,rgba(0,0,0,.5) 57%,#000 66%),linear-gradient(180deg,rgba(0,0,0,.4) 0%,#000 24%,#000 66%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0%,transparent 49%,rgba(0,0,0,.5) 57%,#000 66%),linear-gradient(180deg,rgba(0,0,0,.4) 0%,#000 24%,#000 66%,transparent 100%);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent calc(50% - 30px),rgba(0,0,0,.1) calc(50% + 6px),rgba(0,0,0,.42) calc(50% + 50px),rgba(0,0,0,.82) calc(50% + 100px),#000 calc(50% + 150px)),radial-gradient(ellipse 48% 56% at calc(50% + 330px) 45%,#000 0%,#000 48%,rgba(0,0,0,.8) 64%,rgba(0,0,0,.42) 80%,rgba(0,0,0,.12) 93%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0%,transparent calc(50% - 30px),rgba(0,0,0,.1) calc(50% + 6px),rgba(0,0,0,.42) calc(50% + 50px),rgba(0,0,0,.82) calc(50% + 100px),#000 calc(50% + 150px)),radial-gradient(ellipse 48% 56% at calc(50% + 330px) 45%,#000 0%,#000 48%,rgba(0,0,0,.8) 64%,rgba(0,0,0,.42) 80%,rgba(0,0,0,.12) 93%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-composite:intersect
+}
+/* one column (1024px and below): the slogan and form sit on top and the robot under them, centred (its middle is
+ * 263px above the bottom of the hero). Code only in two soft ovals beside the robot, starting below the form */
+@media (max-width:1024px){.codefield{
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 40%,rgba(0,0,0,.8) 56%,rgba(0,0,0,.8) 84%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0%,transparent 40%,rgba(0,0,0,.8) 56%,rgba(0,0,0,.8) 84%,transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 170px 250px at calc(50% - 330px) calc(100% - 263px),rgba(0,0,0,.9) 0%,rgba(0,0,0,.62) 45%,rgba(0,0,0,.2) 78%,transparent 100%),radial-gradient(ellipse 170px 250px at calc(50% + 330px) calc(100% - 263px),rgba(0,0,0,.9) 0%,rgba(0,0,0,.62) 45%,rgba(0,0,0,.2) 78%,transparent 100%);
+  mask-image:radial-gradient(ellipse 170px 250px at calc(50% - 330px) calc(100% - 263px),rgba(0,0,0,.9) 0%,rgba(0,0,0,.62) 45%,rgba(0,0,0,.2) 78%,transparent 100%),radial-gradient(ellipse 170px 250px at calc(50% + 330px) calc(100% - 263px),rgba(0,0,0,.9) 0%,rgba(0,0,0,.62) 45%,rgba(0,0,0,.2) 78%,transparent 100%);
+  -webkit-mask-composite:source-over;mask-composite:add}}
+/* phones: the robot fills the width, so the code sits in a soft band between the form and the robot (it starts 10px
+ * below the form), a band under the robot, and one thin column down each side */
+@media (max-width:440px){.codefield{
+  -webkit-mask-image:radial-gradient(ellipse 80% calc(134px - 22.6vw) at 50% calc(100% - 366px - 22.6vw),rgba(0,0,0,.9) 0%,rgba(0,0,0,.62) 45%,rgba(0,0,0,.2) 78%,transparent 100%),radial-gradient(ellipse 80% calc(146px - 22.6vw) at 50% calc(100% - 146px + 22.6vw),rgba(0,0,0,.7) 0%,rgba(0,0,0,.4) 50%,transparent 100%),radial-gradient(ellipse 50px calc(45.2vw + 11px) at 0% calc(100% - 263px),rgba(0,0,0,.9) 0%,rgba(0,0,0,.6) 50%,transparent 100%),radial-gradient(ellipse 44px calc(45.2vw + 11px) at 100% calc(100% - 263px),rgba(0,0,0,.9) 0%,rgba(0,0,0,.6) 50%,transparent 100%);
+  mask-image:radial-gradient(ellipse 80% calc(134px - 22.6vw) at 50% calc(100% - 366px - 22.6vw),rgba(0,0,0,.9) 0%,rgba(0,0,0,.62) 45%,rgba(0,0,0,.2) 78%,transparent 100%),radial-gradient(ellipse 80% calc(146px - 22.6vw) at 50% calc(100% - 146px + 22.6vw),rgba(0,0,0,.7) 0%,rgba(0,0,0,.4) 50%,transparent 100%),radial-gradient(ellipse 50px calc(45.2vw + 11px) at 0% calc(100% - 263px),rgba(0,0,0,.9) 0%,rgba(0,0,0,.6) 50%,transparent 100%),radial-gradient(ellipse 44px calc(45.2vw + 11px) at 100% calc(100% - 263px),rgba(0,0,0,.9) 0%,rgba(0,0,0,.6) 50%,transparent 100%)}}

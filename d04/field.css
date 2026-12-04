@@ -1,0 +1,13 @@
+/* field.css, design d04 "Thin rain". Only two selectors are used here:
+ *   .codefield  the canvas (mask only: no opacity, filter or blend mode, the ink values live in fall.js)
+ *   .codehero   the hero section (background only)
+ * The left 49% stays empty: that is the whole slogan column at any width, with air to spare. Threads come out of that
+ * emptiness between 49% and 65%, are whole on the right, begin softly under the header, hold their ink to 72% of the
+ * height and thin out before they reach the bottom edge.
+ * The ground is white with one band of blush along the top edge on the robot's side, 148px tall, fading straight down
+ * into the paper (and fading out toward the slogan between 46% and 70% of the width, under a white-to-clear layer). */
+.codehero{background-color:#FFFFFF;background-repeat:no-repeat;background-position:0 0;background-size:100% 148px;background-image:linear-gradient(90deg,#FFFFFF 0%,#FFFFFF 46%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#FFF0F5 0%,rgba(255,240,245,.5) 42%,rgba(255,240,245,0) 100%)}
+.codefield{-webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 49%,rgba(0,0,0,.4) 57%,#000 65%),linear-gradient(180deg,transparent 0%,#000 8%,#000 72%,rgba(0,0,0,.4) 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,transparent 49%,rgba(0,0,0,.4) 57%,#000 65%),linear-gradient(180deg,transparent 0%,#000 8%,#000 72%,rgba(0,0,0,.4) 88%,transparent 100%);mask-composite:intersect}
+/* one column (1024px and below): the slogan and the form sit on top and the robot under them, so the empty zone runs
+ * top to bottom, the threads begin well below the form, and the ground is plain white */
+@media (max-width:1024px){.codehero{background-image:none}.codefield{-webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 38%,rgba(0,0,0,.35) 46%,#000 58%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,transparent 38%,rgba(0,0,0,.35) 46%,#000 58%,#000 82%,transparent 100%);-webkit-mask-composite:source-over;mask-composite:add}}

@@ -1,0 +1,14 @@
+/* field.css, design d09 "Sheer curtain". Only two selectors are used here:
+ *   .codehero   the hero section (background only): a plain white wall. There is no tint or wash, on purpose:
+ *               the robot stands on its own soft white disc, and any colour behind it would draw that disc's edge
+ *   .codefield  the canvas: nothing behind the slogan column (clear to 49% of the width), the curtain gathers
+ *               behind the robot, eases in under the header, is strongest high up and dissolves towards the floor
+ * Colour: white #FFFFFF only; the crimson and violet are in the threads themselves. */
+.codehero{background:#FFFFFF}
+.codefield{-webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 49%,rgba(0,0,0,.2) 55%,rgba(0,0,0,.62) 62%,rgba(0,0,0,.9) 69%,#000 76%),linear-gradient(180deg,rgba(0,0,0,.55) 0%,#000 7%,rgba(0,0,0,.88) 40%,rgba(0,0,0,.55) 72%,rgba(0,0,0,.18) 90%,transparent 99%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,transparent 49%,rgba(0,0,0,.2) 55%,rgba(0,0,0,.62) 62%,rgba(0,0,0,.9) 69%,#000 76%),linear-gradient(180deg,rgba(0,0,0,.55) 0%,#000 7%,rgba(0,0,0,.88) 40%,rgba(0,0,0,.55) 72%,rgba(0,0,0,.18) 90%,transparent 99%);mask-composite:intersect}
+/* one column (1024px and below): the slogan and the form sit on top and the robot under them, so the curtain is
+   clear from the top to 38% of the height (below the form), full beside the robot, and gone at the bottom edge */
+@media (max-width:1024px){
+.codehero{background:#FFFFFF}
+.codefield{-webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 38%,rgba(0,0,0,.3) 45%,#000 56%,rgba(0,0,0,.85) 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,transparent 38%,rgba(0,0,0,.3) 45%,#000 56%,rgba(0,0,0,.85) 80%,transparent 100%);-webkit-mask-composite:source-over;mask-composite:add}
+}

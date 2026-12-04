@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hero stage</title>
+<!-- The shared stage. It rebuilds the real v4 hero (same sizes and positions at 1440 and 390 wide) around ONE designer's
+     code field. Open as stage.html#d=d03 (also &l=en, &still=1). It loads d03/field.css and d03/fall.js and calls
+     CodeFall.mount(canvas, {still}) with no other options, so each designer's defaults ARE their design. -->
+<style>
+@font-face{font-family:"Poppins";font-weight:400;font-display:swap;src:local("Poppins Regular"),url("_brand/Poppins-Regular.ttf") format("truetype")}
+@font-face{font-family:"Poppins";font-weight:600;font-display:swap;src:local("Poppins SemiBold"),url("_brand/Poppins-SemiBold.ttf") format("truetype")}
+@font-face{font-family:"Poppins";font-weight:800;font-display:swap;src:local("Poppins ExtraBold"),url("_brand/Poppins-ExtraBold.ttf") format("truetype")}
+@font-face{font-family:"Alibaba PuHuiTi";font-weight:800;font-display:swap;src:local("Alibaba PuHuiTi Heavy"),url("_brand/Alibaba-PuHuiTi-Heavy.otf") format("opentype")}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#FFFFFF;color:#13002D;font-family:"Poppins","Alibaba PuHuiTi",sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.nav{position:sticky;top:0;z-index:50;height:74px;background:#FFFFFF;border-bottom:1px solid #FCE4EC}
+.nav .in{max-width:1232px;margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;justify-content:space-between}
+.nav img{height:46px;width:auto;display:block}
+.pill{display:inline-block;background:#BC0050;color:#fff;font-weight:600;font-size:15px;padding:9px 20px;border-radius:999px}
+.codehero{position:relative;overflow:hidden;isolation:isolate;min-height:calc(100vh - 74px);display:flex;align-items:center;padding:56px 0 72px}
+.codefield{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;width:100%;max-width:1232px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:56px;align-items:center}
+h1{margin:0;font-weight:800;font-size:clamp(40px,4.6vw,66px);line-height:1.2;letter-spacing:0}
+html[lang="en"] h1{line-height:1.04;letter-spacing:-.03em}
+h1 em{font-style:normal;color:#BC0050;display:block}
+.lead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:36px;max-width:460px;background:#FFFFFF;border:1px solid #FCE4EC;border-radius:300px;padding:6px 6px 6px 24px;box-shadow:0 10px 30px rgba(12,10,9,.07);color:#484F56}
+.kv{height:520px;display:grid;place-items:center}
+.kv img{width:575px;height:520px;display:block;max-width:none}
+@media (max-width:1024px){.codehero{min-height:0;padding:40px 0 48px}.wrap{grid-template-columns:1fr;gap:32px;padding:0 32px}.wrap>*{min-width:0}.kv{height:430px}.kv img{width:auto;height:auto;max-width:100%;max-height:430px}.lead{max-width:100%}.nav .in{padding:0 16px}}
+</style>
+</head><body>
+<div class="nav"><div class="in"><img src="_brand/wf_enterprise_vrt_pos.svg" alt="WorldFirst for Enterprise"><span class="pill" data-t="cta"></span></div></div>
+<section class="codehero" id="hero"><canvas class="codefield" id="fall" aria-hidden="true"></canvas><div class="wrap">
+ <div><h1 id="h1"></h1><div class="lead"><span data-t="ph"></span><span class="pill" data-t="cta"></span></div></div>
+ <div class="kv"><img src="_base/robot.png" alt=""></div>
+</div></section>
+<script>
+const Q = new URLSearchParams(location.hash.slice(1));
+const d = (Q.get("d") || "_base").replace(/[^\w-]/g, ""), en = Q.get("l") === "en";
+const T = en ? {h: "Global payments for<em>the AI era</em>", cta: "Talk to us", ph: "Phone or work email"} : {h: "引领 AI 时代的<em>全球支付</em>", cta: "联系我们", ph: "手机号或工作邮箱"};
+document.documentElement.lang = en ? "en" : "zh-Hans";
+document.getElementById("h1").innerHTML = T.h;
+document.querySelectorAll("[data-t]").forEach(el => el.textContent = T[el.dataset.t]);
+document.title = "Hero stage: " + d;
+const css = document.createElement("link"); css.rel = "stylesheet"; css.href = d + "/field.css"; document.head.appendChild(css);
+const s = document.createElement("script"); s.src = d + "/fall.js";
+s.onload = () => { window.fall = CodeFall.mount(document.getElementById("fall"), {still: Q.get("still") === "1"}); };
+document.body.appendChild(s);
+addEventListener("hashchange", () => location.reload());
+</script>
+</body></html>

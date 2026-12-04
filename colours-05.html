@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hero code colours: 05 Quiet ledger</title>
+<style>
+@font-face{font-family:"Poppins";font-weight:400;font-display:swap;src:local("Poppins Regular"),url("_brand/Poppins-Regular.ttf") format("truetype")}
+@font-face{font-family:"Poppins";font-weight:600;font-display:swap;src:local("Poppins SemiBold"),url("_brand/Poppins-SemiBold.ttf") format("truetype")}
+@font-face{font-family:"Poppins";font-weight:800;font-display:swap;src:local("Poppins ExtraBold"),url("_brand/Poppins-ExtraBold.ttf") format("truetype")}
+:root{--line:#FCE4EC;--soft:#FFF0F5;--text:#13002D;--muted:#484F56;--ink:#BC0050}
+*{box-sizing:border-box}
+body{margin:0;background:#FFFFFF;color:var(--text);font-family:"Poppins",sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1480px;margin:0 auto;padding:0 24px}
+.top{position:sticky;top:0;z-index:5;background:#FFFFFF;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:72px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.mark{height:44px;width:auto;display:block}
+.tt{flex:1;min-width:200px}.tt b{display:block;font-weight:800;font-size:17px;letter-spacing:-.4px}.tt small{color:var(--muted);font-size:13px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.seg button,.nav button{font:inherit;font-size:13px;font-weight:600;border:0;background:none;color:var(--text);padding:6px 13px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.view{padding:18px 0 0}
+.frame{border:1px solid var(--line);border-radius:16px;overflow:hidden;height:min(74vh,760px);background:#FFFFFF}
+.frame iframe{display:block;width:100%;height:100%;border:0}
+.now{display:flex;align-items:center;gap:14px;padding:14px 0 4px;flex-wrap:wrap}
+.now .n{font-weight:800;font-size:28px;color:var(--ink);letter-spacing:-.5px;min-width:44px}
+.now .t{flex:1;min-width:260px}.now .t b{display:block;font-weight:800;font-size:19px;letter-spacing:-.3px}.now .t span{color:var(--muted);font-size:14px}
+.nav{display:inline-flex;gap:6px}.nav button{border:1px solid var(--line)}
+.pick{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--ink);color:var(--ink);background:#FFFFFF;padding:8px 18px;border-radius:999px;cursor:pointer}
+.pick[aria-pressed="true"]{background:var(--ink);color:#fff}
+.more{color:var(--muted);font-size:13.5px;padding:0 0 6px 58px}.more li{margin:2px 0}.more ul{margin:6px 0 0;padding-left:18px}.more p{margin:8px 0 0}.more summary{cursor:pointer;font-weight:600;color:var(--text)}
+h2{font-weight:800;font-size:20px;letter-spacing:-.3px;margin:26px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#FFFFFF;cursor:pointer;display:flex;flex-direction:column}
+.card.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.card.picked .hd i{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card img{display:block;width:100%;aspect-ratio:1440/760;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
+.card .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.hd{display:flex;align-items:baseline;gap:8px}.hd b{font-weight:800;font-size:15px;flex:1}.hd span{color:var(--ink);font-weight:800;font-size:15px}
+.hd i{font-style:normal;font-size:11px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--muted)}
+.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+.bars{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;align-items:center;font-size:12px;color:var(--muted);margin-top:auto}
+.bar{height:5px;border-radius:5px;background:var(--soft);overflow:hidden}.bar u{display:block;height:100%;background:var(--ink);border-radius:5px}
+.bars b{font-weight:600;color:var(--text)}
+.card input{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:10px;padding:7px 10px;width:100%;color:var(--text)}
+.out{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:8px 0 60px}
+.out textarea{font:inherit;font-size:13.5px;width:100%;min-height:54px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--text)}
+.out pre{white-space:pre-wrap;font:inherit;font-size:13.5px;background:var(--soft);border-radius:10px;padding:12px 14px;margin:10px 0}
+.sw{display:inline-flex;gap:5px;align-items:center}.sw i{width:16px;height:16px;border-radius:50%;border:1px solid var(--line);display:inline-block}.sw em{width:46px;height:10px;border-radius:5px;display:inline-block;margin-left:4px}
+.key{color:var(--muted);font-size:13px;margin:10px 0 0}
+@media (max-width:1180px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.grid{grid-template-columns:1fr}.more{padding-left:0}}
+</style></head><body>
+<div class="top"><div class="wrap">
+ <img class="mark" src="_brand/wf_enterprise_vrt_pos.svg" alt="WorldFirst for Enterprise">
+ <div class="tt"><b>Hero code colours: 05 Quiet ledger</b><small>Colour versions of 05. Same motion and layout; only colour, strength and gradients change.</small></div>
+ <div class="seg" data-k="mode" role="group" aria-label="View"><button data-v="stage">Hero only</button><button data-v="page">Real page</button></div>
+ <div class="seg" data-k="l" role="group" aria-label="Language"><button data-v="zh">中文</button><button data-v="en">EN</button></div>
+</div></div>
+<main class="wrap">
+ <section class="view">
+  <div class="frame" id="frame"></div>
+  <div class="now"><span class="n" id="n"></span><div class="t"><b id="name"></b><span id="idea"></span></div>
+   <div class="nav"><button id="prev" aria-label="Previous">Previous</button><button id="next" aria-label="Next">Next</button></div>
+   <button class="pick" id="pick"></button></div>
+  <div class="more" id="more"></div>
+ </section>
+ <h2>All colour versions, plus today's hero</h2>
+ <div class="grid" id="grid"></div>
+ <p class="key"><b>Strength</b> and <b>Movement</b> are measured from screenshots and shown against today's hero (100%). Lower is quieter. * 09 and 10 count the pink ground as strength too, so their figures read higher than the code alone. Move the pointer over the live hero above to try each one; arrow keys step through.</p>
+ <h2>Your picks</h2>
+ <div class="out"><textarea id="all" placeholder="Anything overall (optional)"></textarea><pre id="prompt"></pre><button class="pick" id="copy" aria-pressed="true">Copy my picks</button></div>
+</main>
+<script>
+const ROWS = [{"id": "_base", "name": "Today", "idea": "The Blend style as it is now, for comparison.", "swatch": ["#BC0050"], "grad": "", "ground": false, "strength": 100, "motion": 100, "hover": 113, "calm": 0.29}, {"id": "d05c01", "name": "As designed", "idea": "05 as it is: violet figures, more crimson near the robot.", "swatch": ["#32006E", "#BC0050"], "grad": "", "ground": false, "strength": 23, "motion": 15, "hover": 26, "calm": 0.05}, {"id": "d05c02", "name": "Whisper", "idea": "The same two inks at about 60% strength. The pointer and the light are softer too.", "swatch": ["#32006E", "#BC0050"], "grad": "", "ground": false, "strength": 17, "motion": 13, "hover": 18, "calm": 0.05}, {"id": "d05c03", "name": "Crimson only", "idea": "One ink: every figure in soft crimson, a deeper crimson near the robot.", "swatch": ["#BC0050", "#A00044"], "grad": "", "ground": false, "strength": 23, "motion": 14, "hover": 27, "calm": 0.05}, {"id": "d05c04", "name": "Violet only", "idea": "No crimson at all. Deep violet figures, lighter violet near the robot and in the light.", "swatch": ["#32006E", "#5B338B", "#6F4C99"], "grad": "", "ground": false, "strength": 28, "motion": 21, "hover": 30, "calm": 0.05}, {"id": "d05c05", "name": "Lilac", "idea": "A lighter, softer violet for the body; crimson kept for a few figures near the robot.", "swatch": ["#6F4C99", "#BC0050"], "grad": "", "ground": false, "strength": 19, "motion": 12, "hover": 21, "calm": 0.05}, {"id": "d05c06", "name": "Graphite", "idea": "Printed in grey, like a real ledger. Crimson shows only in the light that runs down.", "swatch": ["#484F56", "#BC0050"], "grad": "", "ground": false, "strength": 17, "motion": 15, "hover": 20, "calm": 0.05}, {"id": "d05c07", "name": "Dusk", "idea": "A gradient top to bottom: violet under the header, warming to crimson toward the bottom.", "swatch": ["#32006E", "#BC0050"], "grad": "linear-gradient(180deg,#32006E,#BC0050)", "ground": false, "strength": 26, "motion": 16, "hover": 30, "calm": 0.05}, {"id": "d05c08", "name": "Toward the robot", "idea": "A gradient left to right: lilac violet where the field starts, crimson at the far edge.", "swatch": ["#6F4C99", "#BC0050"], "grad": "linear-gradient(90deg,#6F4C99,#BC0050)", "ground": false, "strength": 27, "motion": 17, "hover": 30, "calm": 0.05}, {"id": "d05c09", "name": "Blush glow", "idea": "A soft pale-pink glow behind the robot fades to white; violet and crimson figures on top, a little lighter.", "swatch": ["#FFF0F5", "#32006E", "#BC0050"], "grad": "", "ground": true, "strength": 250, "motion": 22, "hover": 254, "calm": 0.46}, {"id": "d05c10", "name": "Rose floor", "idea": "The hero's ground turns from white to pale pink toward the bottom; lilac figures, crimson near the robot.", "swatch": ["#FFF0F5", "#5B338B", "#BC0050"], "grad": "", "ground": true, "strength": 121, "motion": 15, "hover": 122, "calm": 1.66}, {"id": "d05c11", "name": "Dusk, finance figures", "idea": "Dusk with real amounts: currency signs, codes, grouped figures, cents, rates and FX rates.", "swatch": ["#32006E", "#BC0050"], "grad": "linear-gradient(180deg,#32006E,#BC0050)", "ground": false, "strength": 19, "motion": 12, "hover": 23, "calm": 0.05}];
+const S = {i: 1, mode: "stage", l: "zh"};
+const KEY = "hero-code-colours05-v1";
+const P = JSON.parse(localStorage.getItem(KEY) || '{"picks":{},"notes":{},"all":""}');
+const save = () => localStorage.setItem(KEY, JSON.stringify(P));
+const $ = id => document.getElementById(id);
+const label = r => r.id === "_base" ? "00" : r.id.slice(4);
+function show(){
+  const r = ROWS[S.i];
+  const src = S.mode === "stage" ? "stage.html#d=" + r.id + "&l=" + S.l : r.id + "/in-page.html";
+  const f = document.createElement("iframe"); f.src = src; f.title = r.name;
+  $("frame").replaceChildren(f);
+  $("n").textContent = label(r); $("name").textContent = r.name; $("idea").textContent = r.idea;
+  $("more").innerHTML = sw(r);
+  $("pick").hidden = r.id === "_base";
+  $("pick").setAttribute("aria-pressed", !!P.picks[r.id]); $("pick").textContent = P.picks[r.id] ? "Picked" : "Pick this one";
+  document.querySelectorAll(".card").forEach((c, k) => { c.classList.toggle("on", k === S.i); c.classList.toggle("picked", !!P.picks[ROWS[k].id]); c.querySelector(".hd i").textContent = P.picks[ROWS[k].id] ? "Picked" : (ROWS[k].id === "_base" ? "Today" : "Open"); });
+  document.querySelectorAll(".seg").forEach(g => g.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", S[g.dataset.k] === b.dataset.v)));
+  prompt();
+}
+const sw = r => '<span class="sw">' + r.swatch.map(c => '<i style="background:' + c + '"></i>').join("") + (r.grad ? '<em style="background:' + r.grad + '"></em>' : "") + "</span>";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+function prompt(){
+  const lines = ROWS.filter(r => P.picks[r.id]).map(r => "- " + label(r) + " " + r.name + (P.notes[r.id] ? ": " + P.notes[r.id] : ""));
+  const notes = ROWS.filter(r => !P.picks[r.id] && P.notes[r.id]).map(r => "- " + label(r) + " " + r.name + " (not picked): " + P.notes[r.id]);
+  $("prompt").textContent = "Hero code colours (design 05 Quiet ledger) picks\n" + (lines.length ? lines.join("\n") : "- none picked yet") + (notes.length ? "\nNotes on the others\n" + notes.join("\n") : "") + (P.all ? "\nOverall: " + P.all : "");
+}
+$("grid").innerHTML = ROWS.map((r, k) => `<article class="card" data-k="${k}"><img loading="lazy" src="${r.id}/_shots/rest.png" alt="">
+ <div class="bd"><div class="hd"><span>${label(r)}</span><b>${esc(r.name)}</b><i></i></div>${sw(r)}<p>${esc(r.idea)}</p>
+ ${r.strength == null ? "" : `<div class="bars"><span>Strength</span><div class="bar"><u style="width:${Math.min(100, r.strength)}%"></u></div><b>${r.strength}%${r.ground ? "*" : ""}</b><span>Movement</span><div class="bar"><u style="width:${Math.min(100, r.motion)}%"></u></div><b>${r.motion}%</b></div>`}
+ ${r.id === "_base" ? "" : `<input placeholder="Note (optional)" value="${esc(P.notes[r.id] || "")}">`}</div></article>`).join("");
+document.querySelectorAll(".card").forEach(c => {
+  const k = +c.dataset.k;
+  c.addEventListener("click", ev => { if (ev.target.tagName === "INPUT") return; S.i = k; show(); scrollTo({top: 0, behavior: "smooth"}); });
+  const inp = c.querySelector("input"); if (inp) inp.addEventListener("input", () => { P.notes[ROWS[k].id] = inp.value; save(); prompt(); });
+});
+document.querySelectorAll(".seg button").forEach(b => b.onclick = () => { S[b.parentElement.dataset.k] = b.dataset.v; show(); });
+$("prev").onclick = () => { S.i = (S.i + ROWS.length - 1) % ROWS.length; show(); };
+$("next").onclick = () => { S.i = (S.i + 1) % ROWS.length; show(); };
+$("pick").onclick = () => { const id = ROWS[S.i].id; P.picks[id] = !P.picks[id]; save(); show(); };
+$("all").value = P.all || ""; $("all").oninput = () => { P.all = $("all").value; save(); prompt(); };
+$("copy").onclick = () => navigator.clipboard.writeText($("prompt").textContent).then(() => { $("copy").textContent = "Copied"; setTimeout(() => $("copy").textContent = "Copy my picks", 1400); });
+addEventListener("keydown", ev => { if (ev.target.tagName === "INPUT" || ev.target.tagName === "TEXTAREA") return; if (ev.key === "ArrowRight") $("next").click(); if (ev.key === "ArrowLeft") $("prev").click(); });
+show();
+</script>
+</body></html>

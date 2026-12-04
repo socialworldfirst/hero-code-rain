@@ -1,0 +1,26 @@
+/* field.css, design d03 "One slow beat": how the code canvas sits in the hero. Only two selectors are used:
+ *   .codehero   the ground: plain white. No tint, so the robot's own white disc never shows as a ring.
+ *   .codefield  the canvas: three masks, multiplied together
+ *               1. left to right: nothing behind the slogan and the form; the field starts just right of the slogan
+ *                  column (the middle of the page) and is full 146px later
+ *               2. top to bottom: the field fades in under the header (0 to 6%) and out before the fold (80 to 100%)
+ *               3. a clearing the size of the robot's white disc (550 x 570px, clear to 76% of a 720 x 744px ellipse),
+ *                  placed on the robot in px, so no glyph is cut by the robot picture's edge and the code reads as a
+ *                  frame around the robot
+ * The first rule is the two-column hero from 1025px up to 1231px; from 1232px the content stops growing, so the
+ * clearing is placed from the middle of the page instead. */
+.codehero{background:#FFFFFF}
+.codefield{-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent calc(50% - 36px),rgba(0,0,0,.2) calc(50% + 4px),rgba(0,0,0,.7) calc(50% + 54px),#000 calc(50% + 110px)),linear-gradient(180deg,transparent 0,#000 6%,#000 80%,transparent 100%),radial-gradient(ellipse 360px 372px at calc(74.51% - 13.5px) 50%,transparent 0,transparent 76%,#000 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,transparent calc(50% - 36px),rgba(0,0,0,.2) calc(50% + 4px),rgba(0,0,0,.7) calc(50% + 54px),#000 calc(50% + 110px)),linear-gradient(180deg,transparent 0,#000 6%,#000 80%,transparent 100%),radial-gradient(ellipse 360px 372px at calc(74.51% - 13.5px) 50%,transparent 0,transparent 76%,#000 100%);mask-composite:intersect}
+@media (min-width:1232px){
+.codefield{-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent calc(50% - 36px),rgba(0,0,0,.2) calc(50% + 4px),rgba(0,0,0,.7) calc(50% + 54px),#000 calc(50% + 110px)),linear-gradient(180deg,transparent 0,#000 6%,#000 80%,transparent 100%),radial-gradient(ellipse 360px 372px at calc(50% + 288px) 50%,transparent 0,transparent 76%,#000 100%);mask-image:linear-gradient(90deg,transparent 0,transparent calc(50% - 36px),rgba(0,0,0,.2) calc(50% + 4px),rgba(0,0,0,.7) calc(50% + 54px),#000 calc(50% + 110px)),linear-gradient(180deg,transparent 0,#000 6%,#000 80%,transparent 100%),radial-gradient(ellipse 360px 372px at calc(50% + 288px) 50%,transparent 0,transparent 76%,#000 100%)}
+}
+/* one column (1024px and below): the slogan and the form sit on top and the robot under them, 263px above the hero's
+   bottom edge. Two masks: the field starts 10px under the form and fades out at the bottom; the clearing sits on the
+   robot (on a tablet the robot is 475px wide) */
+@media (max-width:1024px){
+.codefield{-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent calc(100% - 500px),#000 calc(100% - 430px),#000 calc(100% - 64px),transparent 100%),radial-gradient(ellipse 294px 314px at calc(50% - 13px) calc(100% - 263px),transparent 0,transparent 76%,#000 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,transparent calc(100% - 500px),#000 calc(100% - 430px),#000 calc(100% - 64px),transparent 100%),radial-gradient(ellipse 294px 314px at calc(50% - 13px) calc(100% - 263px),transparent 0,transparent 76%,#000 100%);mask-composite:intersect}
+}
+/* phones (540px and below): the robot is as wide as the screen less 64px, so the clearing scales with the screen */
+@media (max-width:540px){
+.codefield{-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent calc(100% - 500px),#000 calc(100% - 430px),#000 calc(100% - 64px),transparent 100%),radial-gradient(ellipse calc(56.4vw - 18px) calc(62.6vw - 22px) at calc(50% - 9px) calc(100% - 263px),transparent 0,transparent 76%,#000 100%);mask-image:linear-gradient(180deg,transparent 0,transparent calc(100% - 500px),#000 calc(100% - 430px),#000 calc(100% - 64px),transparent 100%),radial-gradient(ellipse calc(56.4vw - 18px) calc(62.6vw - 22px) at calc(50% - 9px) calc(100% - 263px),transparent 0,transparent 76%,#000 100%)}
+}

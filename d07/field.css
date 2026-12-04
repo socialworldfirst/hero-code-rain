@@ -1,0 +1,16 @@
+/* field.css, design d07 "Silk threads": how the code canvas sits in the hero. Only two selectors are used:
+ *   .codefield  the canvas (mask)
+ *   .codehero   the hero section (background only)
+ * Ground: plain white. No wash and no tint: the robot picture brings its own white disc, and any colour around it
+ * would show that disc's edge as a ring.
+ * Canvas: fully clear behind the slogan and the form (nothing up to 48% of the width, full from 61%), hangs from
+ * the top edge, thins out at the bottom (the engine also ends each thread at its own height), and thins to 45% in
+ * the page margin to the right of the 1232px frame, so the margin is never the busiest part of the hero. */
+.codehero{background:#FFFFFF}
+.codefield{-webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 48%,rgba(0,0,0,.2) 51%,rgba(0,0,0,.7) 56%,#000 61%,#000 calc(50% + 616px),rgba(0,0,0,.45) 100%),linear-gradient(180deg,rgba(0,0,0,.6) 0%,#000 12%,#000 90%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,transparent 48%,rgba(0,0,0,.2) 51%,rgba(0,0,0,.7) 56%,#000 61%,#000 calc(50% + 616px),rgba(0,0,0,.45) 100%),linear-gradient(180deg,rgba(0,0,0,.6) 0%,#000 12%,#000 90%,transparent 100%);mask-composite:intersect}
+/* one column (1024px and below): the slogan and the form sit on top and the robot under them, so the clear zone
+   runs top to bottom. Nothing down to 34% of the height (below the form), then the threads come in softly. */
+@media (max-width:1024px){
+.codehero{background:#FFFFFF}
+.codefield{-webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 34%,rgba(0,0,0,.3) 38%,rgba(0,0,0,.75) 42%,#000 46%,#000 90%,transparent 100%);-webkit-mask-composite:source-over;mask-image:linear-gradient(180deg,transparent 0%,transparent 34%,rgba(0,0,0,.3) 38%,rgba(0,0,0,.75) 42%,#000 46%,#000 90%,transparent 100%);mask-composite:add}
+}

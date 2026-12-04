@@ -1,0 +1,249 @@
+[
+ {
+  "id": "d05c01",
+  "name": "As designed",
+  "idea": "05 as it is: violet figures, more crimson near the robot.",
+  "swatch": [
+   "#32006E",
+   "#BC0050"
+  ],
+  "grad": "",
+  "theme": {
+   "ink": "#32006E",
+   "warm": "#BC0050",
+   "pulse": "#BC0050",
+   "gain": 1
+  },
+  "design": {},
+  "ground": ""
+ },
+ {
+  "id": "d05c02",
+  "name": "Whisper",
+  "idea": "The same two inks at about 60% strength. The pointer and the light are softer too.",
+  "swatch": [
+   "#32006E",
+   "#BC0050"
+  ],
+  "grad": "",
+  "theme": {
+   "ink": "#32006E",
+   "warm": "#BC0050",
+   "pulse": "#BC0050",
+   "gain": 0.6
+  },
+  "design": {
+   "lensInk": 0.4,
+   "pulseAlpha": 0.44
+  },
+  "ground": ""
+ },
+ {
+  "id": "d05c03",
+  "name": "Crimson only",
+  "idea": "One ink: every figure in soft crimson, a deeper crimson near the robot.",
+  "swatch": [
+   "#BC0050",
+   "#A00044"
+  ],
+  "grad": "",
+  "theme": {
+   "ink": "#BC0050",
+   "warm": "#A00044",
+   "pulse": "#A00044",
+   "gain": 0.72
+  },
+  "design": {},
+  "ground": ""
+ },
+ {
+  "id": "d05c04",
+  "name": "Violet only",
+  "idea": "No crimson at all. Deep violet figures, lighter violet near the robot and in the light.",
+  "swatch": [
+   "#32006E",
+   "#5B338B",
+   "#6F4C99"
+  ],
+  "grad": "",
+  "theme": {
+   "ink": "#32006E",
+   "warm": "#5B338B",
+   "pulse": "#6F4C99",
+   "gain": 0.95
+  },
+  "design": {},
+  "ground": ""
+ },
+ {
+  "id": "d05c05",
+  "name": "Lilac",
+  "idea": "A lighter, softer violet for the body; crimson kept for a few figures near the robot.",
+  "swatch": [
+   "#6F4C99",
+   "#BC0050"
+  ],
+  "grad": "",
+  "theme": {
+   "ink": "#6F4C99",
+   "warm": "#BC0050",
+   "pulse": "#BC0050",
+   "gain": 0.9
+  },
+  "design": {
+   "warm": [
+    0.02,
+    0.36
+   ]
+  },
+  "ground": ""
+ },
+ {
+  "id": "d05c06",
+  "name": "Graphite",
+  "idea": "Printed in grey, like a real ledger. Crimson shows only in the light that runs down.",
+  "swatch": [
+   "#484F56",
+   "#BC0050"
+  ],
+  "grad": "",
+  "theme": {
+   "ink": "#484F56",
+   "warm": "#484F56",
+   "pulse": "#BC0050",
+   "gain": 0.8
+  },
+  "design": {},
+  "ground": ""
+ },
+ {
+  "id": "d05c07",
+  "name": "Dusk",
+  "idea": "A gradient top to bottom: violet under the header, warming to crimson toward the bottom.",
+  "swatch": [
+   "#32006E",
+   "#BC0050"
+  ],
+  "grad": "linear-gradient(180deg,#32006E,#BC0050)",
+  "theme": {
+   "ink": "#32006E",
+   "inkEnd": "#BC0050",
+   "warm": "#BC0050",
+   "pulse": "#BC0050",
+   "gain": 0.9,
+   "grad": [
+    "down",
+    0.12,
+    0.92
+   ]
+  },
+  "design": {
+   "warm": [
+    0.02,
+    0.3
+   ]
+  },
+  "ground": ""
+ },
+ {
+  "id": "d05c08",
+  "name": "Toward the robot",
+  "idea": "A gradient left to right: lilac violet where the field starts, crimson at the far edge.",
+  "swatch": [
+   "#6F4C99",
+   "#BC0050"
+  ],
+  "grad": "linear-gradient(90deg,#6F4C99,#BC0050)",
+  "theme": {
+   "ink": "#6F4C99",
+   "inkEnd": "#BC0050",
+   "warm": "#BC0050",
+   "warmEnd": "#A00044",
+   "pulse": "#BC0050",
+   "gain": 0.9,
+   "grad": [
+    "across",
+    0.5,
+    0.98
+   ]
+  },
+  "design": {
+   "warm": [
+    0.02,
+    0.3
+   ]
+  },
+  "ground": ""
+ },
+ {
+  "id": "d05c09",
+  "name": "Blush glow",
+  "idea": "A soft pale-pink glow behind the robot fades to white; violet and crimson figures on top, a little lighter.",
+  "swatch": [
+   "#FFF0F5",
+   "#32006E",
+   "#BC0050"
+  ],
+  "grad": "",
+  "theme": {
+   "ink": "#32006E",
+   "warm": "#BC0050",
+   "pulse": "#BC0050",
+   "gain": 0.82
+  },
+  "design": {},
+  "ground": "radial-gradient(ellipse 46% 62% at 71% 52%,#FFF0F5 0%,#FFF0F5 38%,rgba(255,240,245,0) 100%),#FFFFFF"
+ },
+ {
+  "id": "d05c10",
+  "name": "Rose floor",
+  "idea": "The hero's ground turns from white to pale pink toward the bottom; lilac figures, crimson near the robot.",
+  "swatch": [
+   "#FFF0F5",
+   "#5B338B",
+   "#BC0050"
+  ],
+  "grad": "",
+  "theme": {
+   "ink": "#5B338B",
+   "warm": "#BC0050",
+   "pulse": "#BC0050",
+   "gain": 0.85
+  },
+  "design": {},
+  "ground": "linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 35%,#FFF0F5 100%)"
+ },
+ {
+  "id": "d05c11",
+  "name": "Dusk, finance figures",
+  "idea": "Dusk with real amounts: currency signs, codes, grouped figures, cents, rates and FX rates.",
+  "swatch": [
+   "#32006E",
+   "#BC0050"
+  ],
+  "grad": "linear-gradient(180deg,#32006E,#BC0050)",
+  "theme": {
+   "ink": "#32006E",
+   "inkEnd": "#BC0050",
+   "warm": "#BC0050",
+   "pulse": "#BC0050",
+   "gain": 0.9,
+   "grad": [
+    "down",
+    0.12,
+    0.92
+   ]
+  },
+  "design": {
+   "warm": [
+    0.02,
+    0.3
+   ],
+   "gap": [
+    3,
+    7
+   ]
+  },
+  "ground": ""
+ }
+]

@@ -1,0 +1,161 @@
+[
+ {
+  "id": "d01",
+  "name": "Set in Columns",
+  "idea": "The code is set like a page of vertical text (thin plum type in well-spaced columns of short words, with white space doing the work) instead of a wall of pink rain, and crimson appears only once, as a quiet \"read\" stepping down one column.",
+  "choices": [
+   "Colour: all type in plum #13002D on plain white; crimson #BC0050 only for the read (peak opacity 0.5). The pink field, the full-strength sparks and the noise blotches are gone.",
+   "Type and grid: 12px weight 400 (was 13px weight 600); column pitch 22px, row pitch 15px, so each column reads as one vertical line; glyphs grouped into words of 2-8 with gaps of 1-3 cells (about 65% of cells inked, was 90%); figures are 3 in 5 glyphs.",
+   "Opacity as a system: each column keeps one tone, 0.16 / 0.27 / 0.44, in a fixed 10-column rhythm (4 light, 4 regular, 2 strong, never two strong together).",
+   "Motion: each tone has its own slow tempo, 0.6 / 0.9 / 1.2 cells per second (about 9-18 px/s, was 28-110), moved in whole device pixels so type stays sharp; a read starts about every 4.5 s and lights one word at a time, top to bottom, then the next word down.",
+   "Gradient made of white space: between 42% and 62% of the width whole words drop out by lot rather than fading to grey (top to bottom on phones, 33% to 56% of the height).",
+   "field.css: three intersected masks. Nothing left of 45% of the width, soft entry under the header (0-9%), dissolve from 74% to the bottom, and the field steps back to 55% in a 230 x 250px ellipse behind the robot; separate robot positions for 1025-1232px, 1024px and below, and phones."
+  ],
+  "pointer": "Columns within 130px of the pointer slow to a stop (a downward move can pull them along at up to 4 cells/s), type within 150px darkens to up to twice its resting tone and thinned-out words reappear there; a click or tap starts a crimson read downward from that point in that column and its two neighbours, all at once.",
+  "look_at": "I could not render the real page, only an offline approximation, so the shader is unverified in a browser: first check that the field draws at all. Then: whether the three tones sit right (light columns still visible, strong columns not too dark), whether the sparse words near the centre look intended or stray, whether the step-back behind the robot reads as white space and not a halo, whether glyphs are sharp at 1x, and whether the hover darkening and the crimson read after a click are visible but quiet. Also whether the pixel test copes with the left 42% of the canvas being empty by design.",
+  "syntax_ok": true
+ },
+ {
+  "id": "d02",
+  "name": "Banknote watermark",
+  "idea": "The code is printed into the paper instead of projected onto it: tiny ledger-style type in a pale two-ink tint (violet at the top blending to crimson at the foot) that drifts down like slow paper tape and only comes up clearly where you hold the pointer, like a watermark held to the light.",
+  "choices": [
+   "Type: 10px weight 500 microtype on a 10 x 14 px cell (was 13px weight 600 on 15 x 20), so it reads as a tint first and as characters second, and no longer matches the robot's own glyph size",
+   "Rhythm: columns are grouped into ledger columns 4 to 10 characters wide with one empty gutter; each block shares one speed so its lines stay lines, set flush left and ragged right (12% blank lines, 50% full lines, 14% word spaces)",
+   "Colour: split-fountain gradient, violet #32006E at the top to crimson #BC0050 at the foot, resting ink 0.20 opacity (0.26 on 1x screens, violet printed at 82%); no plum or full-crimson sparks at all; paper gets a faint blush #FFF0F5 pool behind the robot",
+   "Motion: drift of 0.6 to 1.5 cells per second (about 8 to 21 px/s, was 24 to 100 px/s); glitch flashes, runs and shimmer removed; the only event is a soft wash of +0.13 ink with a 12 to 24 line tail sliding down one column every 5 to 22 seconds",
+   "Opacity and gradients (field.css): three intersected masks: clean paper to 40% across then full by the right edge, lines fade in under the nav (full at 22%) and sink out from 62% to the foot, plus a soft clearing (45% strength) around the robot; one-column layout at 1024px and below keeps the top 33% clean",
+   "Intro: the sheet is printed line by line from the top in 1.2s with a 0.5s fade, no sparks; still mode shows the same fixed sheet with a few frozen washes"
+  ],
+  "pointer": "Within 210px of the pointer the tint deepens smoothly to at most 0.40 opacity and shifts 40% toward plum (no sparks or re-rolls), the ledger column under the pointer slows to a stop so it can be read (a downward pointer move drags it down), and a click briefly deepens that light and lets one soft wash run from the pointer straight down that column and its two neighbours.",
+  "look_at": "Whether the resting tint is visible enough at 1x (I could not render: 10px type at 0.20 to 0.26 opacity may be too faint or the violet top may read heavier than the crimson foot), whether the ledger blocks with ragged lines and gutters actually read as typeset columns, whether the clearing around the robot looks like a soft vignette and not a hole, and that the shader compiled at all (GLSL was only checked by reading; the JS was run against a fake WebGL harness with no errors). Also the phone shot: only 5 to 6 ledger columns fit, so check the clean zone ends below the form and the clearing sits on the robot.",
+  "syntax_ok": true
+ },
+ {
+  "id": "d03",
+  "name": "One slow beat",
+  "idea": "A pale, sparse rain of violet code falls at credit-roll speed, and the only event is one soft band of crimson light that travels down the field once every 14 seconds, after which the fall eases almost to rest and holds.",
+  "choices": [
+   "Colour tells the time: resting ink is violet #32006E at 9 to 30% opacity, and crimson #BC0050 appears only where light is (the band, the pointer, a click). No plum sparks, no glitch runs, no noise patches.",
+   "Rhythm: a 14 s bar. The light takes 8.5 s to cross top to bottom (0.5 s rise, 2.7 s release, each column up to 3 rows early or late so it is never a hard scan line), it lifts glyph opacity by 0.9x, then a hold where the fall slows to 40% tempo.",
+   "Motion: every column falls at 0.8 to 2 cells a second (13 to 32 px/s, about a quarter of today's 24 to 100 px/s). Only about 0.6% of cells change glyph per second, plus one quiet change as the light crosses a glyph.",
+   "Density and type: 12 px weight 500 (was 13 px 600) on a 21 x 16 px cell, so columns read as threads. Code is written in phrases of 3 to 9 glyphs with gaps of 3 to 10 cells, leading glyph brightest, tail fading; 30% of columns are mostly empty. Roughly 40% of cells hold ink (was 90%).",
+   "field.css gradients: nothing behind the slogan (mask clear to 38% across, full from 70%), fade in under the header (0 to 14%) and out before the fold (66 to 100%), a soft clearing at 40% around the robot, and one blush pool (#FCE4EC at 60% to #FFF0F5 to clear) behind the robot on white. At 1024px and below all three move to the top-to-bottom layout.",
+   "Still frame and intro: the still frame holds the light 36% of the way down (same picture every load); the intro is a plain 2.5 s top-down fade with no sparks, and the first beat starts at 0.5 s."
+  ],
+  "pointer": "The pointer holds the frame: columns within 150 px of it brake to a stop, a soft crimson light about 280 px wide eases onto it (0.3 s in, 0.8 s out) and shows faint glyphs hidden in the gaps, a downward move pulls nearby columns along at up to 5 cells a second, and a click lets one slow drop of crimson light run straight down from the pointer in its column and the two beside it (about 490 px/s, fading over about a second).",
+  "look_at": "Whether the resting violet threads at 9 to 30% opacity read as a quiet designed texture or have gone too faint (and whether lavender ink sits well on the blush pool); whether the crimson band shows as a soft ragged wash rather than a scan line; whether the three-layer CSS mask really applied (nothing behind the slogan and form, a calmer pocket around the robot); and that the shader compiled at all, since I could not run WebGL here (the JS logic was run for 40 simulated seconds against a stub with no errors).",
+  "syntax_ok": true
+ },
+ {
+  "id": "d04",
+  "name": "Thin rain",
+  "idea": "Leave most of the field empty: only about one column in four holds a thread of pale plum ink, falling slowly in brush-like strokes, with a single crimson stroke on screen at any time.",
+  "choices": [
+   "Density: 27 of 103 columns hold a thread at 1440 wide, spaced by a fixed rhythm of 2, 3, 5 and 8 columns (28 to 112 px); the rest stay empty. Each thread is strokes of 5 to 15 glyphs followed by an empty interval of 4 to 11 glyphs.",
+   "Colour and opacity: the field is plum #13002D instead of crimson. A stroke's head is at most 0.55 opacity and its tail thins to about 0.05 while shifting to violet #32006E; far threads are half as strong as near ones. No ambient glitch, sparks, shimmer or re-rolling glyphs.",
+   "The one red: a single crimson #BC0050 stroke about 6 glyphs long travels down one thread at 7 cells per second, then a 1.6 to 4.2 s pause before the next. Never two at once; it stays right of 42% of the width. The still frame keeps one fixed red stroke near the right edge.",
+   "Motion and type: threads fall at 0.7 to 1.8 cells per second (14 to 36 px/s, roughly a third of today's speed), darker threads faster. Type is 12 px weight 500 on a 14 x 20 px cell (was 13 px weight 600).",
+   "Gradients in field.css: canvas mask is empty to 37% of the width, 0.28 at 46%, full from 62%; it fades in over the top 8% and thins from 62% of the height to nothing at the bottom. The hero ground is white with one blush #FFF0F5 wash under the header above the robot (ellipse 46% x 168 px at 76% 0). At 1024 px and below the mask runs top to bottom (empty to 32%, full 58 to 80%) and the wash is off."
+  ],
+  "pointer": "Threads within 150 px sideways of the pointer slow to a stop on a whole pixel, their ink deepens by up to 90% and their empty intervals fill in at 0.16 opacity inside a tall narrow zone (150 px wide radius, 420 px tall radius); a downward pointer move pulls them down at up to 6 cells per second, and a click writes one crimson line straight down the clicked column for 42% of the height, which then fades.",
+  "look_at": "Nothing has been rendered yet: I checked the engine only with node --check and a fake-WebGL run (no upward moves, still frame identical across loads). In the screenshots I most want to see whether the plum threads at 0.05 to 0.55 opacity read as quiet but deliberate or simply too faint, especially in the strip between slogan and robot and above the robot. Next, whether the hover response is visible when the pointer sits over the robot, since the robot image has an opaque white oval that hides the field behind it. Also whether the blush wash under the header looks intended, and whether the phone view shows enough threads at the edges.",
+  "syntax_ok": true
+ },
+ {
+  "id": "d05",
+  "name": "Quiet ledger",
+  "idea": "The code stops being rain and becomes a faint printed ledger: short entries of figures in airy columns drifting slowly down in diluted violet, with crimson kept for the columns where the robot stands and for one soft light that now and then runs down a single column.",
+  "choices": [
+   "Colour: body ink is violet #32006E at up to 0.34 alpha (most glyphs near 0.19), not crimson. Crimson #BC0050 entries are 5% of entries at the sides, rising to 50% in the robot's own columns, so the field warms toward the robot without mixing hues. Ground stays white.",
+   "Type and rhythm: 12px weight 500 (was 13px / 600), columns 21px apart and rows 16px apart so columns read as columns. Glyphs sit in entries of 2 to 7 figures (74% digits, some open with a currency sign) with gaps of 2 to 5 cells, 20% of columns left nearly empty. About 40% of cells hold ink (was 90%); inked pixels about 3.4% of the canvas (was 12.9%).",
+   "Opacity gradient: a pool of ink around the robot (radii 44% of hero width, 72% of height) thinning to 20% in the far corners, drawn in the shader. CSS mask keeps the slogan side fully clear to 39% of the width, full ink from 60%, and fades out from 68% of the height down. At 1024px and below it clears the top 31% and is full from 45% to 86%.",
+   "Motion: columns fall at 0.5 to 1.5 cells per second (8 to 24 px/s, was 24 to 100), fuller columns slightly faster. Offsets snap to whole device pixels so the small type stays sharp. All sparks, glitch runs, noise clouds and re-roll flicker are removed; a figure changes in place for about 0.4% of cells per second.",
+   "The one event: every 1.6 to 3.4 seconds a single crimson light runs down one column at 9 to 14 cells per second for 22 to 44 cells, peak 0.62 alpha, with a 7-cell afterglow. It only lights entries that are already there, and a figure may change as it passes (50% chance).",
+   "Intro: ink comes up once from the top down over 1.6 seconds, no sparks. Still mode is one seeded frame with no light, rebuilt from the same seed at any size."
+  ],
+  "pointer": "The columns within 80px of the pointer stop falling and ink in along a tall soft band (72px half width, 38% of hero height, up to 0.55 alpha), like hovering a column in a table; moving the pointer down pulls them gently (at most 6 cells per second), and a click deepens the band for a moment and sends one crimson light down that column with a softer copy on each side, all starting on the same row at the same speed.",
+  "look_at": "Whether the resting violet ink at 0.34 reads as a clear, designed ledger texture rather than too faint or greyish next to the robot (my only preview was a rough software render with a pixel font, not a browser); then whether the hover band and the click light are visible enough in the right strip, whether the phone layout shows enough field beside the robot, and whether the 12px weight 500 glyphs render sharp.",
+  "syntax_ok": true
+ },
+ {
+  "id": "d06",
+  "name": "Quiet threads",
+  "idea": "The code falls as fine, slow threads of rain in two depths (near crimson, far violet), each thread a head with a tail fading above it, falling around a soft clearing where the robot stands.",
+  "choices": [
+   "Depth from one number per column: near columns are crimson #BC0050, full-size 13px glyphs, 2.0 cells/s and up to 0.44 alpha at the head; far columns (40% of them) are violet #32006E, glyphs scaled to 0.72, 0.7 cells/s and 0.42 of the near alpha. The two colours are never mixed in a glyph.",
+   "Threads instead of a flat field: each column carries runs of 7 to 22 glyphs whose alpha fades from the head up the tail (curve 1.35), separated by 5 to 22 empty cells; roughly a third of the current ink, on a wider 19px x 19px grid (76 columns at 1440 instead of 96), weight 500 instead of 600.",
+   "No sparks, no plum glitch runs, no flicker: fall speed cut from 1.2-5 to 0.7-2.0 cells/s, glyph re-rolls cut from 8% to 1.2% of cells per second, and the only travelling light is one soft same-colour pulse sliding down a single thread about every 0.9 s (adds at most 0.55 alpha, 9-13 cells/s).",
+   "A slow, wide swell of clarity drifts straight down the field (alpha between 0.45x and 1.25x at 55% strength), so the rain breathes rather than blinks.",
+   "CSS mask: fully clear from 0 to 34% across (slogan and form), ramping to full at 84%; fades in over the top 18% under the nav and out from 66% to the bottom; thins to 16% in a 330px clearing centred on the robot (50% + 280px, 50% - 8px).",
+   "Hero background: white with a faint pale-pink #FCE4EC radial light (50% alpha at centre, 640px x 500px) sitting in the robot's clearing; at 1024px and below the clear zone runs top to bottom (clear to 30%) and the clearing and light move to the robot, 270px above the hero's bottom edge."
+  ],
+  "pointer": "The pointer is a lamp and a brake: within 190px the threads read up to 70% clearer and the code hidden in the gaps shows at 0.06 alpha, columns within 150px ease to a stop (a downward move pulls them down, at most 8 cells/s), and a click lets soft drops of light fall straight down 3 to 5 neighbouring columns; no sparks.",
+  "look_at": "Whether the field is now too faint or still reads as designed threads (head alpha 0.44, about a third of the old ink), whether the far violet threads sit behind the crimson ones or look too dark, and whether the three-layer mask rendered correctly: clear behind the slogan, a soft clearing around the robot without a visible ring, and a sensible clearing position on the phone layout. Also that the 0.72-scaled far glyphs stay crisp, and that the shader compiled at all (it could not be compiled here; only the JS logic was run against a stub).",
+  "syntax_ok": true
+ },
+ {
+  "id": "d07",
+  "name": "Silk threads",
+  "idea": "The code hangs behind the hero like fine silk threads in a single ink (crimson at low opacity, tone on tone), set at different depths, and the only event is light sliding slowly down a thread.",
+  "choices": [
+   "One ink only: crimson #BC0050, never plum sparks. Opacity runs from 0.34 (lowest glyph of a phrase on a near thread) down to about 0.06 (top of a phrase on a far thread). Estimated ink on the canvas is about a third of today's (mean alpha about 1.4 vs 4.5, from a fake-WebGL run, not a real render).",
+   "Threads, not speckle: type 12px weight 500 (was 13px, 600), cell 19 x 15 px so columns are wide apart and tight vertically. Each column is phrases of 2 to 15 glyphs with gaps, about 55% of cells lit (was 90%), and each phrase feathers upward from 1.0 to 0.36.",
+   "Depth: every thread has a plane. Far threads are drawn at 76% size, half the opacity, 0.9px out of focus and fall at 0.45 cells/s; near threads are full size, sharp and fall at 1.9 cells/s (today 1.2 to 5). More far threads than near ones.",
+   "Light instead of glitch: all flicker, sparks and re-rolling runs removed. 30% of threads carry a soft glint (+0.22 opacity, 11-cell fading trail) that slides down at 6 cells/s, about once every 45s per thread, plus slow tall folds of light and shade (opacity x0.5 to x1.3) drifting down.",
+   "Gradients: threads end at their own heights (between 78% and 100% of the hero, each fading over 22%), giving a fringe instead of a straight fade line. The ground is white with a soft blush #FFF0F5 ring around the robot (white behind the robot, white again at the hero edges); on 1024px and below the ground stays plain white.",
+   "Mask: fully clear behind the slogan and form (transparent to 41% of the width, full at 56%), 60% at the top edge rising to full at 12%, fading out from 84% to the bottom. Phone: clear to 21% of the height, full from 40% to 90%."
+  ],
+  "pointer": "The pointer is a wide soft pool of light (320px radius, up to +0.26 opacity, easing in over about half a second and trailing the pointer slightly): threads within 200px slow to a stop so they can be read, a downward stroke pulls them down with it, and a click lets one soft drop of light fall down the five threads under it (peak 0.5 opacity, 620px/s, slow fade), with no sparks and no glyph changes.",
+  "look_at": "First, that the shader compiled and the field shows at all: I could not render, and the GLSL was only proofread (the JS ran clean against a fake WebGL context before the last two number tweaks). Then: whether the threads are now too faint at 1x (especially the far, blurred, 76%-size plane, which may turn to mush at device pixel ratio 1) or still read as designed vertical strands; whether the blush ring around the robot looks like a soft aureole or shows any edge against the robot image's white backing; whether the hover pool is visible at all when the pointer rests over the robot (its white backing hides the centre); the fringe at the bottom and the top band under the nav; and the phone view, where threads only show in the gap between form and robot and below the robot.",
+  "syntax_ok": true
+ },
+ {
+  "id": "d08",
+  "name": "Quiet threads",
+  "idea": "Draw the code field the way a chart is drawn: pale plum threads of figures as context, each with a head and a tail that fades upward so it shows which way it falls, and only a few live threads in crimson as the signal.",
+  "choices": [
+   "Two inks only, the same two as the headline and the robot: resting threads in plum #13002D at 0.48 head opacity fading in a straight line to nothing; live threads in crimson #BC0050 at 0.9; about 8% of threads are live. No dark sparks, no noise patches, no shimmer.",
+   "Structure instead of texture: each column carries threads 7 to 20 cells long with gaps of 4 to 14 cells (about 60% of cells inked, was 90%). Glyph set is mostly figures plus money signs and a few operators, so the field reads as numbers and the robot as code.",
+   "Smaller, lighter type on a wider column: 12px weight 500 (was 13px 600), 18px column pitch by 16px row pitch, snapped to whole device pixels so small type stays sharp.",
+   "Slow fall: 0.6 to 1.8 cells per second (about 10 to 29 px/s, was 24 to 100). Speed and strength are one variable: the slowest column is 0.6 as strong as the fastest, which reads as depth.",
+   "Only one event: roughly every 2 seconds a light runs down one resting thread (0.05s per cell) and the thread stays crimson until it falls off the bottom. Glyphs never re-roll otherwise.",
+   "field.css: nothing behind the slogan and form (mask fully clear to 41%, full by 62%), a wide soft clearing behind the robot (340 by 320px ellipse, down to 35%), fade-in over the top 11% and fade-out from 66%; one faint pale-pink #FCE4EC light at 45% behind the robot on the hero background. Under 1024px the clear zone runs top to bottom and the clearing follows the robot down."
+  ],
+  "pointer": "The columns within 70px of the pointer slow to a stop and their threads come forward by up to 1.6x in their own ink inside a narrow tall lens (70 by 200px); moving the pointer down drags those columns down with it; a click lights the thread under it crimson from its top down, or in a gap sends one faint light straight down to the next thread. No sparks, no window, no sideways tear.",
+  "look_at": "First, that the shader compiled and the field shows at all (I could only run the JS against a mocked WebGL and a rough offline mock-up, not a real browser). Then strength: whether the plum threads at 0.48 read as quiet but present or as too faint at 1x, and whether the 6 to 10 crimson threads are the right amount of signal. Then the three gradients: no visible ring or edge around the robot clearing or the pink light, and no code touching the slogan or form. Last, the phone layout: clearing and light centred on the robot (set at 56% / 66%) and the code starting below the form.",
+  "syntax_ok": true
+ },
+ {
+  "id": "d09",
+  "name": "Sheer curtain",
+  "idea": "The code hangs behind the robot like a sheer bead curtain in three depths, lit from the top right: thin pale threads fall slowly, each strand brightest at its lower end, and they dissolve before they reach the floor.",
+  "choices": [
+   "Type and density: 12px weight 500 (was 13px, 600), 11px below 640px wide; columns about 23px apart and 17px line step, so each column reads as one thread. Glyphs sit in strands of 2 to 14 with gaps of 3 to 22, so about 41% of cells carry ink (was 90%).",
+   "Colour and opacity: crimson #BC0050 for the far and middle threads, violet #32006E for the near ones (14% of columns, spread by golden-ratio steps). Resting opacity runs from about 0.05 at a strand's top to 0.35 at its lower end; nothing ever exceeds 0.62. No plum or full-strength sparks any more.",
+   "Gradients: each strand fades upward to 30% of its head; fixed vertical folds (263px and 117px periods) dim the hollows by up to 40%; the CSS mask is clear to 37% of the width, full from 76%, and fades top to bottom (100% > 86% at 38% > 46% at 72% > 0 at 98%). The hero gets a soft wash of pale pink #FCE4EC to blush #FFF0F5 from the top right corner on white.",
+   "Motion: three fall speeds for depth, 0.8-1.1, 1.2-1.7 and 1.9-2.6 cells per second (about 14 to 44 px/s, was 24 to 100). Glitch sparks, the noise blotches and the click tear are removed.",
+   "Travelling light, down only: about 1.4 slips of light start per second across the field; each slides down one thread at 6-10 cells/s for 14-30 cells with a 9-cell tail, adding at most 0.32 opacity. A broad daylight band (plus or minus 20%) passes down the whole curtain every 14 seconds.",
+   "Phone (1024px and below): the mask is clear from the top to 30% of the height, full at 54%, gone at 100%; the blush pool moves behind the robot (centre 62% / 66%)."
+  ],
+  "pointer": "The pointer is a lamp behind the curtain: within about 200px the threads already there brighten (x1.7 plus 0.10 opacity at the centre, soft falloff) and threads within 170px slow to a stop so they can be read; moving the pointer down pulls them down with it (up to 10 cells/s), and a click lets 3 to 5 drops of light fall straight down from the pointer while the lamp swells briefly. No sparks, nothing over the slogan.",
+  "look_at": "Whether the overall weight is right: I estimate roughly a quarter to a third of the current ink, and I want to see if the far threads (opacity 0.05 to 0.2) still read on the blush wash or have gone too faint, and whether the violet near threads look like depth or like a second colour fighting the crimson. Also: that the strand gradient and the folds are visible at rest, that the corner wash reads as light and not as a pink stain under the nav, that nothing touches the slogan or form, that the hover lamp and click drops are visible but soft, and that the 11px phone field sits behind the robot only. The shader was checked by reading only (no GLSL compiler here), so confirm the canvas actually draws; the JS ran clean in a headless mock (build, frames, hover, click, set, phone, identical still frames).",
+  "syntax_ok": true
+ },
+ {
+  "id": "d10",
+  "name": "Depth of field",
+  "idea": "The robot is the only thing in sharp focus, and the code hangs behind it at many depths: far columns are small, soft, pale and almost still, near columns are a little larger, sharp, plum-tinted and slightly faster, all kept to a soft halo around the robot.",
+  "choices": [
+   "Depth per column (one number drives size, softness, colour and speed): glyphs 7.7px far to 12px near, blur 0.8px far to 0 near, fall speed 0.35 to 1.6 cells per second (about 6 to 29 px/s, was 24 to 100 px/s); about 4 columns in 10 are far, 1 in 6 near",
+   "Colour and opacity: far code crimson #BC0050 at 0.9 ink, thinned by its blur so it reads as blush; near code 70% of the way to plum #13002D at 0.5 ink; ground stays pure white; total ink before the mask is about two thirds of today's, and about a quarter of today's after the mask (my estimate from a software mock-up, not a real render)",
+   "Rhythm: code comes in phrases of 3 to 12 glyphs with gaps of 2 to 9 cells, each phrase fading from its leading glyph to 50% at its last; near columns get phrases half as long and gaps twice as long; about 44% of cells hold a glyph; 1.2% of glyphs change character per second",
+   "Type and grid: 12px medium weight (was 13px semibold), so the field's glyphs are smaller and lighter than the robot's own",
+   "Gradients (field.css): a halo of four radial gradients tied to the robot's position in px, so it holds at any window size: a 140px wing between slogan and robot at 90%, a right wing at 100%, a canopy above at 90% that reaches zero at the robot picture's top edge, a floor below at 50%; nothing over the slogan; phones get a band between form and robot, a band under it and one thin column each side",
+   "Events: sparks, glitch runs and the click tear are removed; instead one soft crimson pulse (strength 0.18 to 0.36) runs down 5 to 12 cells of a column roughly twice a second across the whole field and cools in about 1.3 seconds"
+  ],
+  "pointer": "The pointer pulls focus: inside a tall soft ellipse around it (190px wide radius, 460px tall radius) the code sharpens, darkens toward plum (up to 0.55 ink) and the columns within 150px hold still; a downward move pulls them down (up to 8 cells per second), and a click lets one soft crimson drop fall from the pointer down up to five columns.",
+  "look_at": "First that the field shows at all: the blur uses mipmaps and textureLod, the one part I could not run on a real GPU (I tuned numbers on a CPU mock-up of the shader and mask, with the real robot.png). Then: (1) overall strength at 1440, whether the halo reads as designed or is too faint, and whether far glyphs look like soft haze or like speckle; (2) no cut line where the code meets the robot picture's top edge (page y about 219) or the card's right edge, and nothing touching the slogan or form; (3) hover: the focus pool near x 1267 should be visible but gentle; (4) click: the falling drop should be readable just after the click; (5) phone: the band between form and robot and the two side columns. Note the grid is now 14x18 px cells (12px type), and I found robot.png carries an opaque white backing, so code never shows behind the robot itself.",
+  "syntax_ok": true
+ }
+]
